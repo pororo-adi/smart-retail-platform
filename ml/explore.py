@@ -29,3 +29,13 @@ print(df.describe().T.to_string())
 
 print("\nRows where sold exceeds inventory:",
       (df["Units Sold"] > df["Inventory Level"]).sum())
+
+
+print("\nMax regions per store:",
+      df.groupby("Store ID")["Region"].nunique().max())
+
+print("Max categories per product:",
+      df.groupby("Product ID")["Category"].nunique().max())
+
+print("Max categories per store-product:",
+      df.groupby(["Store ID", "Product ID"])["Category"].nunique().max())
