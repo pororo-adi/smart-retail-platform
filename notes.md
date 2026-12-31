@@ -26,3 +26,22 @@
 Random Forest Regressor.
 
 The Random Forest model outperformed the baseline and Linear Regression on validation data. It achieved a test MAE of 20.35 units.
+
+
+## Stockout Risk Classification
+
+- Target: Stockout (1) if units_sold >= inventory_level, otherwise 0.
+- Validation stockout rate: 10.7%.
+- Baseline PR-AUC: 0.682.
+- Logistic Regression validation PR-AUC: 0.775.
+- Random Forest validation PR-AUC: 0.746.
+- Selected model: Logistic Regression.
+- Selected threshold: 0.771.
+- Test PR-AUC: 0.793.
+- Test precision (stockout): 0.65.
+- Test recall (stockout): 0.78.
+- Test F1-score (stockout): 0.71.
+
+The Logistic Regression model outperformed Random Forest on validation PR-AUC.
+The selected model detected 808 actual stockouts and missed 229.
+
