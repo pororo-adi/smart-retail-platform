@@ -2,10 +2,11 @@ import sys
 from typing import Literal, Optional
 import joblib
 import pandas as pd
-from fastapi import FastAPI, HTTPException
+from fastapi import APIRouter, Depends, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from .database import ROOT, query
+from .auth import current_user, router as auth_router
 
 sys.path.append(str(ROOT / "ml"))
 from features import FEATURES, add_features
@@ -17,28 +18,30 @@ app = FastAPI(title="Smart Retail API")
 app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173"],
                    allow_methods=["*"], allow_headers=["*"])
 
+api = APIRouter(dependencies=[Depends(current_user)])
+
 @app.get("/api/health")
 def health():
     return {"status": "ok"}
 
-@app.get("/api/kpis")
+@api.get("/api/kpis")
 def kpis():
     return query("""SELECT SUM(revenue) AS revenue,
                     SUM(est_profit) AS est_profit,
                     SUM(units_sold) AS units FROM v_sales""")[0]
 
-@app.get("/api/trend")
+@api.get("/api/trend")
 def trend():
     return query("""SELECT DATE_FORMAT(sale_date,'%Y-%m') AS month,
                     SUM(revenue) AS revenue FROM v_sales
                     GROUP BY month ORDER BY month""")
 
-@app.get("/api/regions")
+@api.get("/api/regions")
 def regions():
     return query("""SELECT region, SUM(revenue) AS revenue FROM v_sales
                     GROUP BY region ORDER BY revenue DESC""")
 
-@app.get("/api/low-stock")
+@api.get("/api/low-stock")
 def low_stock(limit: int = 10):
     limit = max(1, min(limit, 100))
     return query("""SELECT * FROM v_stock_cover
@@ -84,3 +87,6 @@ def predict(req: PredictRequest):
             "predicted_units": round(units, 1),
             "stockout_risk_score": round(risk, 3),
             "stockout_alert": risk >= stockout["threshold"]}
+
+app.include_router(auth_router)
+app.include_router(api)

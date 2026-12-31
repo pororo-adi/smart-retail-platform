@@ -16,3 +16,8 @@ engine = create_engine(URL.create(
 def query(sql, **params):
     with engine.connect() as conn:
         return [dict(r) for r in conn.execute(text(sql), params).mappings()]
+
+
+def execute(sql, **params):
+    with engine.begin() as conn:
+        conn.execute(text(sql), params)   

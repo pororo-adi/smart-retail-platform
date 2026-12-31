@@ -33,3 +33,13 @@ CREATE TABLE daily_sales (
         FOREIGN KEY (store_id, product_id)
         REFERENCES store_products(store_id, product_id)
 );
+
+USE smart_retail;
+
+CREATE TABLE users (
+    id            INT AUTO_INCREMENT PRIMARY KEY,
+    email         VARCHAR(255) NOT NULL UNIQUE,
+    password_hash VARCHAR(100) NOT NULL,
+    role          ENUM('admin','user') NOT NULL DEFAULT 'user',
+    created_at    TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
