@@ -7,6 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from .database import ROOT, query
 from .auth import current_user, router as auth_router
+from .data import router as data_router
 
 sys.path.append(str(ROOT / "ml"))
 from features import FEATURES, add_features
@@ -90,3 +91,4 @@ def predict(req: PredictRequest):
 
 app.include_router(auth_router)
 app.include_router(api)
+app.include_router(data_router)
