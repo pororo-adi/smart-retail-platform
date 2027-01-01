@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import { api, json } from "./api";
 
@@ -23,9 +24,33 @@ export function Predict() {
             onChange={e => setForm({ ...form, [k]: e.target.value })} />
         </label>
       ))}
+
       <button>Predict</button>
       <p>{error}</p>
-      {result && <p>{result.date}: {result.predicted_units} units, risk score {result.stockout_risk_score}. {result.stockout_alert ? "⚠️ Stockout alert" : "No alert"}</p>}
+
+      {result && (
+        <div className="panel">
+          <h3>Prediction Results</h3>
+          <p>Prediction date: {result.date}</p>
+
+          <section>
+            <h3>Sales Forecasting</h3>
+            <strong>{result.predicted_units} units</strong>
+            <p>Predicted units sold for the next day.</p>
+          </section>
+
+          <section>
+            <h3>Stockout Prediction</h3>
+            <strong>{(result.stockout_risk_score * 100).toFixed(1)}%</strong>
+            <p>Estimated stockout risk</p>
+            <p>
+              {result.stockout_alert
+                ? "⚠️ Stockout alert"
+                : "No alert"}
+            </p>
+          </section>
+        </div>
+      )}
     </form>
   );
 }
