@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { api, json } from "./api";
 import Dashboard from "./Dashboard";
 import { Predict, Products, Upload } from "./Pages";
+import Insights from "./Insights";
 
 function Login({ onLogin }) {
   const [email, setEmail] = useState("");
@@ -54,7 +55,8 @@ export default function App() {
   if (!user) return <p>Loading...</p>;
 
   const isAdmin = user.role === "admin";
-  const pages = ["Dashboard", "Predict", "Products", ...(isAdmin ? ["Upload"] : [])];
+  const pages = ["Dashboard", "Insights", "Predict", "Products", ...(isAdmin ? ["Upload"] : [])];
+  //{page === "Insights" && <Insights />}
 
   return (
     <main>
@@ -65,6 +67,7 @@ export default function App() {
         </button>
       </nav>
       {page === "Dashboard" && <Dashboard />}
+      {page === "Insights" && <Insights />}
       {page === "Predict" && <Predict />}
       {page === "Products" && <Products isAdmin={isAdmin} />}
       {page === "Upload" && <Upload />}
