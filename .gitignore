@@ -5,3 +5,4 @@ data/raw/
 data/processed/
 exploration_output.txt
 ml/models/
+powerbi/*.pbix
