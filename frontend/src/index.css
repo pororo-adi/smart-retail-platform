@@ -1,34 +1,38 @@
-body {
-  font-family: system-ui, sans-serif;
-  margin: 0;
-  padding: 24px;
-}
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 0 20px 40px; background: #000; color: #fff;
+       font-family: system-ui, sans-serif; }
+main { max-width: 1000px; margin: auto; }
 
-main {
-  max-width: 900px;
-  margin: auto;
-}
+nav { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap;
+      gap: 10px; padding: 14px 0; margin-bottom: 24px; background: #000;
+      border-bottom: 1px solid #27272a; }
+nav .logout { margin-left: auto; }
 
-.card {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  max-width: 360px;
-  margin: 20px auto;
-}
+button { padding: 9px 18px; border-radius: 999px; border: 1px solid #3f3f46;
+         background: #18181b; color: #fff; cursor: pointer; margin-right: 6px;
+         transition: background .15s, border-color .15s, transform .1s; }
+nav button { margin: 0; }
+button:hover { background: #172554; border-color: #2e9bff; }
+button:active { background: #1e40af; transform: scale(.97); }
+button.active, button.active:hover { background: #1d4ed8; border-color: #60a5fa; }
+button:focus-visible, input:focus-visible { outline: 2px solid #60a5fa; outline-offset: 2px; }
 
-input, button {
-  padding: 8px;
-  margin-right: 6px;
-}
+input { padding: 10px 12px; border-radius: 10px; border: 1px solid #3f3f46;
+        background: #0a0a0a; color: #fff; }
 
-table {
-  width: 100%;
-  border-collapse: collapse;
-}
+.card, .panel { background: #0d0d10; border: 1px solid #27272a; border-radius: 16px; }
+.card { display: flex; flex-direction: column; gap: 14px; max-width: 380px;
+        margin: 30px auto; padding: 24px; }
+.card label { display: flex; flex-direction: column; gap: 6px; color: #d4d4d8; }
+.panel { padding: 20px; margin-bottom: 24px; overflow-x: auto; }
+.panel h3 { margin: 0 0 4px; font-size: 1.2rem; font-weight: 700; }
+.panel p { margin: 0 0 16px; color: #a1a1aa; }
 
-td, th {
-  border-bottom: 1px solid #ddd;
-  padding: 6px;
-  text-align: left;
-}
+.stats { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 24px; }
+.stats .panel { flex: 1; min-width: 200px; margin: 0; }
+.stats strong { font-size: 1.7rem; }
+
+table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+th, td { border-bottom: 1px solid #27272a; padding: 10px 8px; text-align: left; }
+tr:hover td { background: #111827; }

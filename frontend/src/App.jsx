@@ -61,11 +61,16 @@ export default function App() {
   return (
     <main>
       <nav>
-        {pages.map(p => <button key={p} onClick={() => setPage(p)}>{p}</button>)}
-        <button onClick={() => { sessionStorage.clear(); window.location.reload(); }}>
-          Log out
-        </button>
-      </nav>
+  {pages.map(p => (
+    <button key={p} className={page === p ? "active" : ""} onClick={() => setPage(p)}>
+      {p}
+    </button>
+  ))}
+  <button className="logout"
+    onClick={() => { sessionStorage.clear(); window.location.reload(); }}>
+    Log out
+  </button>
+</nav>
       {page === "Dashboard" && <Dashboard />}
       {page === "Insights" && <Insights />}
       {page === "Predict" && <Predict />}
